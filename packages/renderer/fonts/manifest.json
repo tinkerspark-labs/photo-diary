@@ -1,0 +1,395 @@
+{
+  "fetchedOn": "2026-11-17",
+  "fonts": [
+    {
+      "family": "Playfair Display",
+      "file": "PlayfairDisplay/normal-400.ttf",
+      "source": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvUDQ.ttf"
+    },
+    {
+      "family": "Playfair Display",
+      "file": "PlayfairDisplay/normal-600.ttf",
+      "source": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebukDQ.ttf"
+    },
+    {
+      "family": "Playfair Display",
+      "file": "PlayfairDisplay/normal-700.ttf",
+      "source": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKeiukDQ.ttf"
+    },
+    {
+      "family": "Playfair Display",
+      "file": "PlayfairDisplay/italic-400.ttf",
+      "source": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTbtY.ttf"
+    },
+    {
+      "family": "Source Sans 3",
+      "file": "SourceSans3/normal-400.ttf",
+      "source": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpBtKy2OAdR1K-IwhWudF-R9QMylBJAV3Bo8Ky461EN.ttf"
+    },
+    {
+      "family": "Source Sans 3",
+      "file": "SourceSans3/normal-600.ttf",
+      "source": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpBtKy2OAdR1K-IwhWudF-R9QMylBJAV3Bo8Kxm7FEN.ttf"
+    },
+    {
+      "family": "Source Sans 3",
+      "file": "SourceSans3/italic-400.ttf",
+      "source": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlO9C4.ttf"
+    },
+    {
+      "family": "Lora",
+      "file": "Lora/normal-400.ttf",
+      "source": "https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787weuyJG.ttf"
+    },
+    {
+      "family": "Lora",
+      "file": "Lora/normal-700.ttf",
+      "source": "https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787z5vCJG.ttf"
+    },
+    {
+      "family": "Lora",
+      "file": "Lora/italic-400.ttf",
+      "source": "https://fonts.gstatic.com/s/lora/v37/0QI8MX1D_JOuMw_hLdO6T2wV9KnW-MoFkqg.ttf"
+    },
+    {
+      "family": "Lato",
+      "file": "Lato/normal-400.ttf",
+      "source": "https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHvxk.ttf"
+    },
+    {
+      "family": "Lato",
+      "file": "Lato/normal-700.ttf",
+      "source": "https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVew8.ttf"
+    },
+    {
+      "family": "Lato",
+      "file": "Lato/italic-400.ttf",
+      "source": "https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxswWw.ttf"
+    },
+    {
+      "family": "Caveat",
+      "file": "Caveat/normal-400.ttf",
+      "source": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjfJ9SII.ttf"
+    },
+    {
+      "family": "Caveat",
+      "file": "Caveat/normal-700.ttf",
+      "source": "https://fonts.gstatic.com/s/caveat/v23/WnznHAc5bAfYB2QRah7pcpNvOx-pjRV6SII.ttf"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "file": "CormorantGaramond/normal-500.ttf",
+      "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_s06GnM.ttf"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "file": "CormorantGaramond/normal-700.ttf",
+      "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_hg9GnM.ttf"
+    },
+    {
+      "family": "Cormorant Garamond",
+      "file": "CormorantGaramond/italic-500.ttf",
+      "source": "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd5wDDOjw.ttf"
+    },
+    {
+      "family": "Nunito",
+      "file": "Nunito/normal-400.ttf",
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDLshRTM.ttf"
+    },
+    {
+      "family": "Nunito",
+      "file": "Nunito/normal-700.ttf",
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXI3I6Li01BKofiOc5wtlZ2di8HDFwmRTM.ttf"
+    },
+    {
+      "family": "Nunito",
+      "file": "Nunito/italic-400.ttf",
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXK3I6Li01BKofIMPyPbj8d7IEAGXNirXA3ig.ttf"
+    },
+    {
+      "family": "Inter",
+      "file": "Inter/normal-400.ttf",
+      "source": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf"
+    },
+    {
+      "family": "Inter",
+      "file": "Inter/normal-600.ttf",
+      "source": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf"
+    },
+    {
+      "family": "Inter",
+      "file": "Inter/normal-700.ttf",
+      "source": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf"
+    },
+    {
+      "family": "DM Serif Display",
+      "file": "DMSerifDisplay/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/DM+Serif+Display"
+    },
+    {
+      "family": "DM Serif Display",
+      "file": "DMSerifDisplay/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/DM+Serif+Display"
+    },
+    {
+      "family": "Karla",
+      "file": "Karla/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Karla"
+    },
+    {
+      "family": "Karla",
+      "file": "Karla/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Karla"
+    },
+    {
+      "family": "Karla",
+      "file": "Karla/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Karla"
+    },
+    {
+      "family": "Fraunces",
+      "file": "Fraunces/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Fraunces"
+    },
+    {
+      "family": "Fraunces",
+      "file": "Fraunces/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Fraunces"
+    },
+    {
+      "family": "Work Sans",
+      "file": "WorkSans/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Work+Sans"
+    },
+    {
+      "family": "Work Sans",
+      "file": "WorkSans/normal-600.ttf",
+      "source": "https://fonts.google.com/specimen/Work+Sans"
+    },
+    {
+      "family": "Work Sans",
+      "file": "WorkSans/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Work+Sans"
+    },
+    {
+      "family": "Patrick Hand",
+      "file": "PatrickHand/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Patrick+Hand"
+    },
+    {
+      "family": "Libre Baskerville",
+      "file": "LibreBaskerville/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Libre+Baskerville"
+    },
+    {
+      "family": "Libre Baskerville",
+      "file": "LibreBaskerville/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Libre+Baskerville"
+    },
+    {
+      "family": "Libre Baskerville",
+      "file": "LibreBaskerville/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Libre+Baskerville"
+    },
+    {
+      "family": "Mulish",
+      "file": "Mulish/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Mulish"
+    },
+    {
+      "family": "Mulish",
+      "file": "Mulish/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Mulish"
+    },
+    {
+      "family": "Mulish",
+      "file": "Mulish/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Mulish"
+    },
+    {
+      "family": "Josefin Sans",
+      "file": "JosefinSans/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Josefin+Sans"
+    },
+    {
+      "family": "Josefin Sans",
+      "file": "JosefinSans/normal-600.ttf",
+      "source": "https://fonts.google.com/specimen/Josefin+Sans"
+    },
+    {
+      "family": "Josefin Sans",
+      "file": "JosefinSans/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Josefin+Sans"
+    },
+    {
+      "family": "Quicksand",
+      "file": "Quicksand/normal-500.ttf",
+      "source": "https://fonts.google.com/specimen/Quicksand"
+    },
+    {
+      "family": "Quicksand",
+      "file": "Quicksand/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Quicksand"
+    },
+    {
+      "family": "Space Grotesk",
+      "file": "SpaceGrotesk/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Space+Grotesk"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "file": "IBMPlexSans/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/IBM+Plex+Sans"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "file": "IBMPlexSans/normal-600.ttf",
+      "source": "https://fonts.google.com/specimen/IBM+Plex+Sans"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "file": "IBMPlexSans/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/IBM+Plex+Sans"
+    },
+    {
+      "family": "Kalam",
+      "file": "Kalam/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Kalam"
+    },
+    {
+      "family": "Kalam",
+      "file": "Kalam/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Kalam"
+    },
+    {
+      "family": "Old Standard TT",
+      "file": "OldStandardTT/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Old+Standard+TT"
+    },
+    {
+      "family": "Old Standard TT",
+      "file": "OldStandardTT/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Old+Standard+TT"
+    },
+    {
+      "family": "Old Standard TT",
+      "file": "OldStandardTT/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Old+Standard+TT"
+    },
+    {
+      "family": "EB Garamond",
+      "file": "EBGaramond/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/EB+Garamond"
+    },
+    {
+      "family": "EB Garamond",
+      "file": "EBGaramond/normal-600.ttf",
+      "source": "https://fonts.google.com/specimen/EB+Garamond"
+    },
+    {
+      "family": "EB Garamond",
+      "file": "EBGaramond/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/EB+Garamond"
+    },
+    {
+      "family": "Shadows Into Light",
+      "file": "ShadowsIntoLight/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Shadows+Into+Light"
+    },
+    {
+      "family": "Marcellus",
+      "file": "Marcellus/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Marcellus"
+    },
+    {
+      "family": "Raleway",
+      "file": "Raleway/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Raleway"
+    },
+    {
+      "family": "Raleway",
+      "file": "Raleway/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Raleway"
+    },
+    {
+      "family": "Raleway",
+      "file": "Raleway/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Raleway"
+    },
+    {
+      "family": "Cormorant SC",
+      "file": "CormorantSC/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Cormorant+SC"
+    },
+    {
+      "family": "Abril Fatface",
+      "file": "AbrilFatface/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Abril+Fatface"
+    },
+    {
+      "family": "Poppins",
+      "file": "Poppins/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Poppins"
+    },
+    {
+      "family": "Poppins",
+      "file": "Poppins/normal-600.ttf",
+      "source": "https://fonts.google.com/specimen/Poppins"
+    },
+    {
+      "family": "Poppins",
+      "file": "Poppins/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Poppins"
+    },
+    {
+      "family": "Bodoni Moda",
+      "file": "BodoniModa/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Bodoni+Moda"
+    },
+    {
+      "family": "Bodoni Moda",
+      "file": "BodoniModa/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Bodoni+Moda"
+    },
+    {
+      "family": "Manrope",
+      "file": "Manrope/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Manrope"
+    },
+    {
+      "family": "Manrope",
+      "file": "Manrope/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Manrope"
+    },
+    {
+      "family": "Fredoka",
+      "file": "Fredoka/normal-600.ttf",
+      "source": "https://fonts.google.com/specimen/Fredoka"
+    },
+    {
+      "family": "Archivo Black",
+      "file": "ArchivoBlack/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Archivo+Black"
+    },
+    {
+      "family": "Archivo",
+      "file": "Archivo/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Archivo"
+    },
+    {
+      "family": "Archivo",
+      "file": "Archivo/normal-700.ttf",
+      "source": "https://fonts.google.com/specimen/Archivo"
+    },
+    {
+      "family": "Archivo",
+      "file": "Archivo/italic-400.ttf",
+      "source": "https://fonts.google.com/specimen/Archivo"
+    },
+    {
+      "family": "Indie Flower",
+      "file": "IndieFlower/normal-400.ttf",
+      "source": "https://fonts.google.com/specimen/Indie+Flower"
+    }
+  ]
+}

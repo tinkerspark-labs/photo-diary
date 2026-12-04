@@ -1,0 +1,19 @@
+# Local development stack. Only ever run with: docker compose -p photo-diary-dev -f docker-compose.dev.yml ...
+name: photo-diary-dev
+services:
+  photo-diary:
+    build: .
+    image: photo-diary:dev
+    container_name: photo-diary-dev
+    ports: ['8088:3000']
+    env_file: .env.dev
+    environment:
+      - TZ=Australia/Sydney
+      # The real default is 5 a minute (G-14); the end-to-end tests log in more often than that.
+      - LOGIN_TRIES_PER_MINUTE=100
+    volumes:
+      - ./.devdata:/data
+    # Same limits as the NAS, so timings mean something (DD-27).
+    mem_limit: 3g
+    cpus: 2
+    restart: 'no'

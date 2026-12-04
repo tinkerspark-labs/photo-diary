@@ -1,0 +1,7 @@
+node_modules
+dist
+.devdata
+package-lock.json
+*.md
+fixtures
+.claude/settings.local.json

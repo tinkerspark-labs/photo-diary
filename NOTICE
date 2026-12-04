@@ -1,0 +1,9 @@
+Photo Diary
+Copyright 2026 Photo Diary contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+It uses third-party libraries under their own licences.
+
+The app bundles fonts, each family under the SIL Open Font License 1.1 (https://openfontlicense.org)
+with its licence file beside it, in packages/renderer/fonts (the looks) and apps/web/public/fonts
+(the app's own screens): among them Fraunces, Bricolage Grotesque, JetBrains Mono and Caveat.

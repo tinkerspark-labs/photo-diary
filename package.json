@@ -1,0 +1,44 @@
+{
+  "name": "photo-diary",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w @photo-diary/server\" \"npm run dev -w @photo-diary/web\"",
+    "build": "npm run build -w @photo-diary/renderer && npm run build -w @photo-diary/server && npm run build -w @photo-diary/web",
+    "test": "npm test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "seed": "npm run seed -w @photo-diary/server",
+    "render": "npm run render -w @photo-diary/server --",
+    "stickers": "npm run stickers -w @photo-diary/server --",
+    "release": "bash scripts/release.sh",
+    "dev:up": "docker compose -p photo-diary-dev -f docker-compose.dev.yml --env-file .env.dev up -d --build",
+    "dev:down": "docker compose -p photo-diary-dev -f docker-compose.dev.yml down",
+    "review": "npm run review -w @photo-diary/server --",
+    "calendar-looks": "npm run calendar-looks -w @photo-diary/server --",
+    "proof": "npm run proof -w @photo-diary/server --",
+    "db:fixture": "npm run db:fixture -w @photo-diary/server --",
+    "build-diary": "npm run build-diary -w @photo-diary/server --",
+    "push-image": "node scripts/push-image.mjs",
+    "dev:phone": "docker compose -p photo-diary-dev -f docker-compose.dev.yml --env-file .env.dev up -d --build --wait && docker compose -p photo-diary-dev -f docker-compose.dev.yml --env-file .env.dev run --rm --no-deps photo-diary node apps/server/dist/dev/seedCli.js && echo \"Ready: on a phone on the same Wi-Fi open http://<laptop address>:8088 and log in with the APP_PASSWORD from .env.dev.\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^3.0.0"
+  }
+}

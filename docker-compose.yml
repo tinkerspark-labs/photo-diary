@@ -1,0 +1,73 @@
+# Production stack for Portainer on the NAS. It pulls a released image; it never builds.
+# Set the image tag below, then "Update the stack" with "Re-pull image" ticked. Roll back by going
+# back to the previous tag.
+services:
+  photo-diary:
+    image: ghcr.io/tinkerspark-labs/photo-diary:${PHOTO_DIARY_TAG:?Set PHOTO_DIARY_TAG in the stack's environment variables (for example 0.3.0)}
+    container_name: photo-diary
+    ports: ['8087:3000']
+    # The diary has its own tunnel connector (the cloudflared service below), on a network only the two of them share, so the app
+    # can tell tunnel requests from home requests. Never point a tunnel at the published port 8087.
+    networks:
+      default: {}
+      tunnel:
+        # A fixed address, so the app can never take the connector's 172.28.0.2.
+        ipv4_address: 172.28.0.3
+    environment:
+      - TZ=Australia/Sydney
+      - APP_PASSWORD=${APP_PASSWORD:?Set APP_PASSWORD in the stack's environment variables}
+      - SESSION_SECRET=${SESSION_SECRET:?Set SESSION_SECRET in the stack's environment variables}
+      - GOOGLE_FONTS_API_KEY=${GOOGLE_FONTS_API_KEY}
+      # Only for a lost admin password: set it for one start, then remove it.
+      - RESET_ADMIN_PASSWORD=${RESET_ADMIN_PASSWORD:-}
+      # Reaching the app through a Cloudflare tunnel. All empty means no tunnel.
+      # TRUST_PROXY_FROM is the tunnel container's own address (not the whole Docker network, which would also take home
+      # requests for tunnel requests).
+      - TRUST_PROXY_FROM=${TRUST_PROXY_FROM:-}
+      - CF_ACCESS_TEAM=${CF_ACCESS_TEAM:-}
+      - CF_ACCESS_AUD=${CF_ACCESS_AUD:-}
+      - REMOTE_ADMIN=${REMOTE_ADMIN:-}
+      # Email for recovering a password (set in Portainer as secrets; all empty means no email).
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - MAIL_FROM=${MAIL_FROM:-}
+      - PUID=${PUID:-1026}
+      - PGID=${PGID:-100}
+    volumes:
+      - /volume1/docker/photo-diary:/data
+    restart: unless-stopped
+    mem_limit: 3g
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3000/healthz').then(r=>process.exit(r.ok?0:1))",
+        ]
+      interval: 30s
+
+  # The diary's own tunnel connector: its own tunnel and token, so nothing shared with your
+  # other links is ever touched. Its fixed address is TRUST_PROXY_FROM. To run without a tunnel, remove this service
+  # and the tunnel network.
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2 # a version tag, never "latest"
+    container_name: photo-diary-tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in the stack's environment variables}
+    networks:
+      tunnel:
+        ipv4_address: 172.28.0.2
+    restart: unless-stopped
+    depends_on:
+      - photo-diary
+
+networks:
+  # Owned by this stack, with a fixed range so the connector and the app can have fixed addresses.
+  tunnel:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

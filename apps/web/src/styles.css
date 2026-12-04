@@ -1,0 +1,2388 @@
+/*
+ * The look: "the desk and the diary". The app is a cool, quiet desk (never cream): blue-black ink, a faint dot grid and
+ * one binding green for actions. The diary is the one thing with presence on every screen: its cover, its coil spine,
+ * its pages. A highlighter yellow only ever means "this is the one you're on", and brick only means "this deletes or
+ * is wrong". Fraunces draws the headings, Bricolage Grotesque the words and controls, JetBrains Mono the codes. All
+ * three are served from our own server without a login, so the sign-in screen looks the same (G-15).
+ * See docs/VISUAL_GUIDE.md before changing a token.
+ */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-latin-ext.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-latin-ext.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Caveat';
+  src: url('/fonts/caveat-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('/fonts/caveat-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f3f6f4;
+  --sheet: #ffffff;
+  --ink: #1d2a33;
+  --ink-soft: #4d5d68;
+  --line: #d2dad6;
+  --line-strong: #76887f; /* 3:1 against white: the edge of a box or field must be visible */
+  --binding: #2a5c4f;
+  --binding-dark: #1f463c;
+  --binding-ink: #ffffff;
+  --binding-soft: #dcebe5;
+  --mark: #ffd84a;
+  --brick: #8c2f1b;
+  --brick-soft: #f7e4de;
+  --focus: #1b4db3;
+
+  --paper-hi: #fafcfb;
+  /* Washi tape: four pale colours, used only on the diary's own paper (tiles, polaroids, chosen cards). */
+  --tape-mint: #cfeee2;
+  --tape-coral: #ffd9cf;
+  --tape-sky: #cfe8fa;
+  --tape-lilac: #e5d9f5;
+  --font-hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+  --paper-shadow: 0 1px 1px rgb(20 32 42 / 0.1), 0 12px 18px -12px rgb(20 32 42 / 0.45);
+  --hero-cover: #efe6d2; /* the sign-in picture's cover: the Classic look's paper */
+
+  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Steady steps inside forms and editors; one display size for a screen's single big heading. */
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: 1.875rem;
+  --step-4: clamp(2.25rem, 1.35rem + 3.6vw, 3.75rem);
+  /* Space, in a scale, so screens stop inventing their own gaps. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+  --gap: 1rem;
+  /* Corners and lift by importance: small things, boxes, the diary object, sheets. */
+  --radius-s: 3px;
+  --radius: 6px;
+  --radius-l: 12px;
+  --shadow-1: 0 1px 0 rgb(29 42 51 / 0.06);
+  --shadow-lift: 0 1px 0 rgb(29 42 51 / 0.06), 0 10px 26px -10px rgb(29 42 51 / 0.28);
+  --shadow-sheet: 0 -8px 30px rgb(29 42 51 / 0.2);
+  /* Motion: short, and always answering something she did. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 440ms;
+  --target: 48px;
+  --bar: 56px;
+
+  font-family: var(--font-ui);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  font-size: var(--step-0);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  /* The desk: a soft light from above and a faint dot grid. Sheets of paper sit on top, so no text is read on it
+     that matters more than a hint, and nothing here is ever drawn into a page or an export (G-02). */
+  background:
+    radial-gradient(circle at 1px 1px, rgb(118 136 127 / 0.2) 1px, transparent 1.6px) 0 0 / 24px
+      24px,
+    radial-gradient(60rem 20rem at 50% -8rem, rgb(42 92 79 / 0.05), transparent 70%),
+    linear-gradient(180deg, var(--paper-hi) 0, var(--paper) 26rem);
+  background-color: var(--paper);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+h1 {
+  font-size: var(--step-3);
+  font-weight: 800;
+}
+h2 {
+  font-size: var(--step-1);
+}
+h3 {
+  font-size: var(--step-0);
+  font-weight: 650;
+}
+/* The one big heading on a screen: the My diaries title, the sign-in title. */
+.display {
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  letter-spacing: 0.02em;
+}
+p {
+  margin: 0 0 0.75rem;
+  max-width: 62ch;
+}
+a {
+  color: var(--binding-dark);
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---- buttons and fields: every target is at least 48 px ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--target);
+  min-width: var(--target);
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--binding-dark);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--ease);
+}
+.btn:hover {
+  background: var(--binding-soft);
+}
+.btn:hover:not(.btn--quiet):not(.btn--primary):not(.btn--danger):not([disabled]) {
+  border-color: var(--binding);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--primary {
+  border-color: var(--binding);
+  background: var(--binding);
+  color: var(--binding-ink);
+}
+.btn--primary:hover {
+  border-color: var(--binding-dark);
+  background: var(--binding-dark);
+}
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+}
+.btn--danger {
+  border-color: var(--brick);
+  color: var(--brick);
+}
+.btn--danger:hover {
+  background: var(--brick-soft);
+}
+.btn[disabled],
+[data-editable='false'] .needs-edit {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+.field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+.field > label,
+.field > legend {
+  font-weight: 600;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.field .hint {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+input[type='text'],
+input[type='password'],
+input[type='search'],
+input[type='number'],
+input[type='date'],
+select,
+textarea {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+input[type='file'] {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0.55rem 0.75rem;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+}
+input[type='file']::file-selector-button {
+  min-height: 2.25rem;
+  margin-right: 0.75rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+textarea {
+  min-height: 7rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.error {
+  color: var(--brick);
+  font-weight: 600;
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice label {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  cursor: pointer;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+.choice label:has(input:checked) {
+  border-width: 2px;
+  border-color: var(--binding);
+  background: var(--binding-soft);
+  font-weight: 600;
+}
+.choice label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- the shell ---- */
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--bar);
+  padding: 0 0.5rem 0 0.75rem;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--line);
+}
+.app-bar__title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: var(--step-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* On a phone the bar has no room for a title as well as the way back, the save state and the account. */
+@media (max-width: 520px) {
+  .app-bar__title {
+    display: none;
+  }
+  .save-state {
+    margin-left: auto;
+  }
+}
+.save-state {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.save-state--failed {
+  color: var(--brick);
+  font-weight: 600;
+}
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(var(--bar) + 2rem);
+}
+.server-banner {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 0.75rem 1rem;
+  background: var(--brick);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 6px solid var(--brick);
+  border-radius: var(--radius);
+  background: var(--brick-soft);
+}
+.notice p {
+  margin: 0;
+}
+.notice--info {
+  border-left-color: var(--binding);
+  background: var(--binding-soft);
+}
+
+.tabs {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  display: flex;
+  min-height: var(--bar);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--sheet);
+  border-top: 1px solid var(--line);
+}
+.tabs a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: var(--bar);
+  padding: 0.25rem;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: none;
+}
+.tabs a[aria-current='page'] {
+  color: var(--binding-dark);
+  box-shadow: inset 0 3px 0 var(--mark);
+}
+
+/* ---- the shelf: diaries standing up, each in its own look's cover colour. The diary is the one object on the desk
+   with weight, so it is the one thing that lifts when you point at it (G-02: none of this is ever printed). ---- */
+.page-head {
+  margin-bottom: var(--space-5);
+  align-items: flex-end;
+}
+.plain-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.shelf {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  align-items: end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 600px) {
+  .shelf {
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  }
+}
+/* On a phone a wide diary takes the whole row, so its title has room; on a laptop it stands in its own column. */
+@media (min-width: 360px) and (max-width: 599px) {
+  .cover-slot:has(.cover--wide) {
+    grid-column: span 2;
+  }
+  .cover--wide {
+    aspect-ratio: 16 / 10;
+  }
+}
+.cover-slot {
+  position: relative;
+}
+.cover {
+  --spine: 1.9rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  aspect-ratio: 3 / 4;
+  padding: var(--space-4) var(--space-3) var(--space-3) calc(var(--spine) + var(--space-3));
+  border-radius: var(--radius-s) var(--radius) var(--radius) var(--radius-s);
+  background: var(--cover-bg, var(--sheet));
+  color: var(--cover-ink, var(--ink));
+  text-decoration: none;
+  box-shadow: var(--paper-shadow);
+}
+/* The page edges, down the open side. */
+.cover:not(.cover--wall)::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: -5px;
+  bottom: 3px;
+  width: 5px;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(var(--sheet) 0 2px, var(--line) 2px 3px);
+}
+.cover--wide {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 600px) {
+  .cover {
+    --spine: 2.2rem;
+  }
+}
+@media (hover: hover) {
+  .cover {
+    transition:
+      transform var(--dur-2) var(--ease),
+      box-shadow var(--dur-2) var(--ease);
+  }
+  .cover:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 1px rgb(20 32 42 / 0.1),
+      0 20px 26px -14px rgb(20 32 42 / 0.5);
+  }
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--spine);
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+  background:
+    radial-gradient(circle at 50% 50%, var(--paper) 0 4px, transparent 5px) 0 0 / 100% 1.4rem
+      repeat-y,
+    var(--cover-spine, var(--binding));
+  box-shadow: inset -5px 0 7px -5px rgb(0 0 0 / 0.3);
+}
+/* A wall calendar is stapled along the top of its booklet, not coiled down the side. */
+.cover--wall {
+  padding: calc(1.8rem + var(--space-3)) var(--space-3) var(--space-3);
+}
+.cover--wall::before {
+  inset: 0 0 auto 0;
+  width: auto;
+  height: 1.8rem;
+  border-right: 0;
+  border-bottom: 1px solid rgb(29 42 51 / 0.28);
+  border-radius: 3px var(--radius) 0 0;
+  background: var(--cover-spine, var(--binding));
+  box-shadow: inset 0 -5px 7px -5px rgb(0 0 0 / 0.3);
+}
+.cover--wall::after {
+  content: '';
+  position: absolute;
+  inset: 0.65rem 0 auto 0;
+  height: 0.5rem;
+  background:
+    linear-gradient(var(--line), var(--line)) 28% 0 / 1.6rem 0.3rem no-repeat,
+    linear-gradient(var(--line), var(--line)) 72% 0 / 1.6rem 0.3rem no-repeat;
+}
+.cover h2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  margin: 0 0 auto;
+  font-size: var(--step-1);
+  font-weight: 800;
+  overflow-wrap: break-word;
+}
+@media (min-width: 600px) {
+  .cover h2 {
+    padding-right: 3.4rem; /* room for the More button */
+    font-size: var(--step-2);
+  }
+}
+.cover__meta {
+  font-size: var(--step--1);
+  line-height: 1.3;
+  opacity: 0.88;
+}
+/* On a phone More sits under its diary, where it covers nothing; on a laptop it sits on the cover's corner. */
+.cover-slot__more {
+  display: flex;
+  margin-left: auto;
+}
+@media (min-width: 600px) {
+  .cover-slot__more {
+    position: absolute;
+    top: var(--space-1);
+    right: var(--space-1);
+    color: var(--cover-ink, var(--binding-dark));
+  }
+  .cover-slot__more:hover {
+    background: rgb(127 127 127 / 0.24);
+  }
+  .cover--wall ~ .cover-slot__more {
+    top: calc(1.8rem + var(--space-1));
+  }
+}
+.meter {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--line);
+  overflow: hidden;
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  background: var(--binding);
+}
+.cover .meter {
+  height: 0.4rem;
+  margin-top: var(--space-1);
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.cover .meter > span {
+  background: currentColor;
+  opacity: 0.85;
+}
+
+/* A short helpful note that can be dismissed: the tour. Not a box among boxes: a bar down its edge says "this is help". */
+.callout {
+  position: relative;
+  margin-bottom: var(--space-5);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: var(--binding-soft);
+}
+.callout::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.35rem;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: var(--binding);
+}
+.callout .hint {
+  color: var(--binding-dark);
+}
+.footer-links > :first-child {
+  margin-left: calc(-1 * var(--space-4)); /* the first link's text lines up with the page edge */
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+/* ---- sheets (panels): bottom sheet on the phone, side panel on the laptop ---- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(29 42 51 / 0.45);
+  animation: fade-in var(--dur-2) var(--ease);
+}
+.sheet {
+  animation: sheet-up var(--dur-3) var(--ease);
+  position: fixed;
+  z-index: 41;
+  inset: auto 0 var(--kb, 0px) 0;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--vvh, 100dvh) - 0.5rem);
+  border-radius: 16px 16px 0 0;
+  background: var(--sheet);
+  box-shadow: 0 -8px 30px rgb(0 0 0 / 0.2);
+}
+.sheet__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.sheet__head h2 {
+  flex: 1;
+  margin: 0;
+}
+.sheet__body {
+  flex: 1 1 auto;
+  min-height: 0; /* lets the body scroll inside the sheet instead of running under the buttons */
+  overflow: auto;
+  padding: 1rem;
+  overscroll-behavior: contain;
+}
+.sheet__foot {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 900px) {
+  .sheet {
+    animation-name: sheet-side;
+    inset: 0 0 0 auto;
+    width: 28rem;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: -8px 0 30px rgb(0 0 0 / 0.15);
+  }
+  .tabs {
+    display: none;
+  }
+  main {
+    padding-bottom: 2rem;
+  }
+}
+
+/* ---- the page preview ---- */
+.page-preview {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 6px 18px rgb(29 42 51 / 0.12);
+}
+.page-preview canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.page-preview__note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--ink-soft);
+}
+.page-preview__note--bad {
+  color: var(--brick);
+}
+.spread {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+.spread--two {
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.spread--two .page-preview:first-child {
+  box-shadow:
+    0 0 0 1px var(--line),
+    -6px 6px 18px rgb(29 42 51 / 0.12);
+}
+.spread--stacked {
+  grid-template-columns: 1fr;
+  gap: 0;
+  /* A wall calendar open on the wall: the photo page above the staples, the grid page below. Kept to a readable width on a laptop. */
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.spread--stacked .page-preview:first-child {
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 6px 14px rgb(29 42 51 / 0.12);
+}
+.spread--stacked .page-preview + .page-preview {
+  margin-top: 4px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+.pager__label {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ---- the top of an editor: which page, the way to the next, Undo and History ---- */
+.editor-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'prev title next'
+    'tools tools tools';
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.editor-head__title {
+  grid-area: title;
+  min-width: 0;
+  text-align: center;
+}
+.editor-head__title h1,
+.editor-head__title p {
+  margin: 0;
+  max-width: none;
+}
+.editor-head__prev {
+  grid-area: prev;
+}
+.editor-head__next {
+  grid-area: next;
+}
+.editor-head__tools {
+  grid-area: tools;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+/* Undo and History are there when wanted, and quiet when not. */
+.editor-head__tools .btn {
+  border-color: transparent;
+  background: transparent;
+}
+.editor-head__tools .btn:hover:not([disabled]) {
+  border-color: transparent;
+  background: var(--binding-soft);
+}
+.editor-head__chevron--flip {
+  transform: scaleX(-1);
+}
+/* On a phone the arrows are enough; the words are still read out. */
+.editor-head__word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (min-width: 900px) {
+  .editor-head {
+    grid-template-columns: 1fr auto auto auto;
+    grid-template-areas: 'title prev next tools';
+    gap: var(--space-2);
+  }
+  .editor-head__title {
+    text-align: left;
+  }
+  .editor-head__word {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
+
+/* ---- the week editor ---- */
+.editor-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  /* The page stays in view on the left; the controls scroll on their own on the right, so the days are never far. */
+  .editor-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(26rem, 1fr);
+    align-items: start;
+  }
+  .editor-grid > :first-child {
+    position: sticky;
+    top: calc(var(--bar) + 0.75rem);
+  }
+  .editor-grid__side {
+    max-height: calc(100dvh - var(--bar) - 1.5rem);
+    overflow: auto;
+    padding-right: 0.25rem;
+  }
+  main.wide {
+    max-width: 110rem;
+  }
+}
+.panel {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  margin-bottom: 1rem;
+}
+.panel h2 {
+  font-size: var(--step-0);
+}
+.days {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.day-row {
+  display: grid;
+  grid-template-columns: 4.75rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: var(--target);
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.day-row[aria-current='true'] {
+  border-color: var(--binding);
+  box-shadow: inset 6px 0 0 var(--mark);
+}
+.day-row__name {
+  font-weight: 600;
+}
+.day-row__text {
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crop {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  margin: 0 auto 0.75rem;
+  background: var(--line);
+  touch-action: none;
+  user-select: none;
+  overflow: hidden;
+}
+.crop img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.crop__dot {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 4px solid var(--mark);
+  border-radius: 50%;
+  background: rgb(29 42 51 / 0.25);
+  box-shadow: 0 0 0 2px var(--ink);
+  cursor: grab;
+}
+.nudge {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+/* ---- the photo library ---- */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 6px;
+  background: var(--line) center / cover no-repeat;
+  cursor: pointer;
+}
+.photo[aria-pressed='true'] {
+  border-color: var(--mark);
+  outline: 2px solid var(--ink);
+}
+.photo__used {
+  position: absolute;
+  inset: auto 0 0 auto;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px 0 0 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.75rem;
+}
+.progress-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+.progress-list li[data-state='failed'] {
+  color: var(--brick);
+  font-weight: 600;
+}
+
+/* ---- the login ---- */
+.login {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: var(--space-5) var(--space-4);
+}
+.login__stage {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+  width: 100%;
+  max-width: 62rem;
+}
+.login__card {
+  width: min(100%, 24rem);
+}
+.login__card h1 {
+  font-size: var(--step-3);
+}
+/* The picture: a diary cover with its coil and a ruled planner page behind it. Pure decoration, in em so it scales. */
+.login__hero {
+  --cover-bg: var(--hero-cover);
+  --cover-ink: var(--ink);
+  position: relative;
+  width: 9em;
+  height: 12em;
+  margin: var(--space-2) var(--space-4) 0 0;
+  font-size: 0.8rem;
+  animation: rise var(--dur-3) var(--ease) both;
+}
+.login__book {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.1em;
+  padding: 0 0.7em 0.9em 2.9em;
+  border: 1px solid rgb(29 42 51 / 0.28);
+  border-radius: 3px var(--radius) var(--radius) 3px;
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+  box-shadow: var(--shadow-lift);
+  transform: rotate(-3deg);
+}
+.login__book::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2.2em;
+  border-right: 1px solid rgb(29 42 51 / 0.28);
+  border-radius: 3px 0 0 3px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--paper) 0 0.3em, transparent 0.36em) 0 0 / 100% 1.45em
+      repeat-y,
+    var(--binding);
+  box-shadow: inset -5px 0 7px -5px rgb(0 0 0 / 0.3);
+}
+.login__book-title {
+  font-family: var(--font-head);
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1;
+}
+.login__book-year {
+  font-family: var(--font-head);
+  font-size: 2.4em;
+  font-weight: 300;
+  line-height: 1;
+}
+.login__page {
+  position: absolute;
+  inset: 0.6em -1.5em -0.4em 1.1em;
+  border-radius: 2px var(--radius) var(--radius) 2px;
+  background: #fff repeating-linear-gradient(#fff 0 1.15em, var(--line) 1.15em calc(1.15em + 1px));
+  box-shadow:
+    var(--shadow-1),
+    0 8px 18px -10px rgb(29 42 51 / 0.35);
+  transform: rotate(4deg);
+}
+@media (min-width: 900px) {
+  .login__stage {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-7);
+  }
+  .login__hero {
+    font-size: 1.6rem;
+  }
+}
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(29 42 51 / 0.6);
+}
+.login-overlay .login__card {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+.page-nav {
+  display: grid;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--target);
+  padding: 0 0.75rem;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+.page-nav a:hover {
+  background: var(--binding-soft);
+}
+.page-nav a[aria-current='page'] {
+  background: var(--binding-soft);
+  font-weight: 600;
+  box-shadow: inset 6px 0 0 var(--mark);
+}
+.dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+.dot--done {
+  border-color: var(--binding);
+  background: var(--binding);
+}
+.dot--part {
+  border-color: var(--binding);
+  background: linear-gradient(90deg, var(--binding) 50%, transparent 50%);
+}
+/* ---- washi tape: a strip across the top of a piece of paper. Level, with torn ends. ---- */
+.task::before,
+.page-tile::before,
+.choice-card:has(input:checked)::before,
+.look:has(input:checked)::before {
+  content: '';
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 4.4rem;
+  height: 1.2rem;
+  transform: translateX(-50%);
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.4) 0 4px, transparent 4px 8px),
+    var(--tape, var(--tape-mint));
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 3px) 25%,
+    100% 50%,
+    calc(100% - 3px) 75%,
+    100% 100%,
+    0 100%,
+    3px 75%,
+    0 50%,
+    3px 25%
+  );
+  pointer-events: none;
+}
+
+/* ---- the year at a glance: every page of the diary as a small picture, grouped by month ---- */
+.meter--wide {
+  margin-bottom: var(--space-4);
+}
+.year {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+}
+@media (min-width: 900px) {
+  .year {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.year__month h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-1);
+}
+/* On a phone a month is one row of five weeks; the dates are in each tile's label and the month is the heading. */
+.year__tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4) var(--space-2);
+  padding-top: 0.5rem;
+}
+.year__tiles .page-tile__caption {
+  display: none;
+}
+.year__tiles--months {
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: var(--space-5);
+}
+@media (min-width: 600px) {
+  .year__tiles {
+    grid-template-columns: repeat(5, minmax(0, 6rem));
+    gap: var(--space-5) var(--space-3);
+  }
+  .year__tiles .page-tile__caption {
+    display: block;
+  }
+  .year__tiles--months {
+    grid-template-columns: repeat(auto-fill, 9.5rem);
+  }
+}
+.page-tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0;
+  padding: 0.4rem 0.4rem 0.25rem;
+  background: var(--sheet);
+  box-shadow: var(--paper-shadow);
+  color: inherit;
+  text-decoration: none;
+}
+.year__tiles > .page-tile:nth-child(4n + 1) {
+  --tape: var(--tape-coral);
+}
+.year__tiles > .page-tile:nth-child(4n + 2) {
+  --tape: var(--tape-sky);
+}
+.year__tiles > .page-tile:nth-child(4n + 3) {
+  --tape: var(--tape-lilac);
+}
+.year__tiles > .page-tile:nth-child(4n + 4) {
+  --tape: var(--tape-mint);
+}
+.page-tile::before {
+  width: 55%;
+  min-width: 1.8rem;
+  max-width: 3rem;
+  height: 0.9rem;
+  top: -0.45rem;
+}
+.page-tile__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.1;
+  overflow: hidden;
+  background: var(--paper);
+}
+.page-tile--wide .page-tile__photo {
+  aspect-ratio: 10 / 7;
+}
+.page-tile__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* A page with no photo yet is a ruled page, waiting. */
+.page-tile__photo--empty {
+  background: var(--sheet)
+    repeating-linear-gradient(var(--sheet) 0 0.8rem, var(--line) 0.8rem calc(0.8rem + 1px));
+  outline: 1px dashed var(--line-strong);
+  outline-offset: -1px;
+}
+/* The number or month, written in the white strip under the picture. */
+.page-tile__plate {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+/* A dot in the corner: something is written on this page. */
+.page-tile__pen {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--binding);
+  box-shadow: 0 0 0 2px #fff;
+}
+.page-tile__caption {
+  padding-bottom: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  text-align: center;
+}
+@media (hover: hover) {
+  .page-tile {
+    transition:
+      transform var(--dur-2) var(--ease),
+      box-shadow var(--dur-2) var(--ease);
+  }
+  .page-tile:hover {
+    z-index: 1;
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+      0 1px 1px rgb(20 32 42 / 0.1),
+      0 18px 22px -14px rgb(20 32 42 / 0.5);
+  }
+}
+/* The one she is on: the next page with no photo, ringed in the highlighter with a dark edge so it can be seen anywhere. */
+.page-tile--here,
+.page-tile--here:hover {
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 5px var(--mark),
+    var(--paper-shadow);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.stack > * + * {
+  margin-top: 1rem;
+}
+/* ---- motion: one page-load reveal, and a few answers to her taps ---- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-side {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* A list whose children arrive one after another; each child sets --i (0, 1, 2…) as a run-time value. */
+.reveal > * {
+  animation: rise var(--dur-3) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ---- spacing helpers (use these, not inline styles) ---- */
+.mt-1 {
+  margin-top: var(--space-2);
+}
+.mt-2 {
+  margin-top: var(--space-4);
+}
+.mt-3 {
+  margin-top: var(--space-5);
+}
+.mt-0 {
+  margin-top: 0;
+}
+.mb-0 {
+  margin-bottom: 0;
+}
+.m-0 {
+  margin: 0;
+}
+.between {
+  justify-content: space-between;
+}
+.stack--tight > * + * {
+  margin-top: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.notices-float {
+  position: fixed;
+  top: calc(var(--bar) + 0.5rem);
+  left: 0.5rem;
+  right: 0.5rem;
+  z-index: 70;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.notices-float .notice {
+  margin-bottom: 0.5rem;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+
+/* ---- looks: each choice is shown, not just named ---- */
+.looks {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+}
+.looks--two {
+  grid-template-columns: repeat(2, minmax(0, 16rem));
+}
+.look {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 0.5rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  cursor: pointer;
+}
+.look input {
+  /* Covers the whole card (above the page pictures), so a tap anywhere on it chooses it. */
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.look:has(input:checked) {
+  --tape: var(--tape-coral);
+  border-width: 2px;
+  border-color: var(--binding);
+  background: var(--binding-soft);
+  box-shadow: inset 0 -5px 0 var(--mark);
+}
+.look:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.look__pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  align-items: start;
+}
+.look__pages--one {
+  grid-template-columns: 1fr;
+  max-width: 13rem;
+  margin: 0 auto;
+}
+.look__name {
+  font-weight: 600;
+}
+.look__hint {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+.settings-grid {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .settings-grid .panel:first-child {
+    grid-column: 1 / -1;
+  }
+  .looks {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sheet .looks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.photo-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.crop--compact {
+  max-width: 11rem;
+  margin: 0 0 0.5rem;
+}
+.nudge--compact {
+  grid-template-columns: repeat(2, 1fr);
+}
+.nudge--compact .btn {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+}
+.days--inline {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+}
+.day-field {
+  display: grid;
+  gap: 0.2rem;
+}
+.day-field label {
+  font-weight: 600;
+}
+.day-field textarea {
+  min-height: 3.75rem;
+  field-sizing: content;
+}
+@media (min-width: 1500px) {
+  .days--inline {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/* ---- small photos in a day ---- */
+.day-photos {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.day-photo {
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.day-photo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.day-photo__thumb {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1.5px solid var(--line-strong);
+  background: var(--line) center / cover no-repeat;
+}
+.day-photo__thumb--round {
+  border-radius: 50%;
+}
+.day-photo__thumb--whole {
+  background-size: contain;
+  background-color: var(--sheet);
+}
+.day-photo__part {
+  margin-top: 0.5rem;
+}
+.day-photo__part summary {
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+.day-photo .choice label {
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+}
+
+.btn--small {
+  min-height: 2.75rem; /* 44 px: the smallest a finger can hit */
+  padding: 0 0.6rem;
+  font-size: var(--step--1);
+}
+.day-field {
+  position: relative;
+}
+.day-photos__add {
+  position: absolute;
+  top: -0.55rem; /* centred on the day's name */
+  right: 0;
+}
+/* The add buttons sit on the day's box, so they are quiet words, not two more outlined buttons per day. */
+.day-photos__add,
+.day-stickers__add {
+  border-color: transparent;
+  background: transparent;
+  color: var(--binding-dark);
+}
+.day-photos__add:hover,
+.day-stickers__add:hover {
+  border-color: transparent;
+  background: var(--binding-soft);
+}
+/* Beside the photo button, which is about 5 rem wide. */
+.day-stickers__add {
+  position: absolute;
+  top: -0.55rem;
+  right: 5.75rem;
+}
+
+.cover-preview {
+  max-width: 28rem;
+}
+@media (min-width: 900px) {
+  .cover-preview {
+    margin: 0 auto;
+  }
+}
+
+.guides-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: var(--target);
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+.guides-toggle input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.6rem 0 0;
+}
+.guides-toggle .hint {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+/* ---- the dates screen ---- */
+.tabs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.birthday-add {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0 0.75rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+.birthday-add .btn {
+  margin-bottom: 1rem;
+}
+.item-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item-card {
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.item-card__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0 0.75rem;
+}
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: var(--target);
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+.check-row input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.4rem 0 0;
+}
+.check-row .hint {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.holiday-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.check-list a {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  background: var(--paper);
+}
+.check-list a:hover {
+  background: var(--binding-soft);
+}
+
+.swatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  vertical-align: -0.1rem;
+}
+.term-row {
+  align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+}
+details > summary.btn {
+  list-style: none;
+}
+
+/* ---- the page list's tasks: each says what it is for ---- */
+.tasks {
+  display: grid;
+  gap: 1.3rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 0 0; /* the tape on the first row sticks out above it */
+  list-style: none;
+}
+.task {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 1.15rem 0.9rem 0.7rem;
+  border: 0;
+  box-shadow: var(--paper-shadow);
+  border-radius: var(--radius-s);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+}
+.tasks li:nth-child(4n + 1) .task {
+  --tape: var(--tape-coral);
+}
+.tasks li:nth-child(4n + 2) .task {
+  --tape: var(--tape-sky);
+}
+.tasks li:nth-child(4n + 3) .task {
+  --tape: var(--tape-lilac);
+}
+.tasks li:nth-child(4n + 4) .task {
+  --tape: var(--tape-mint);
+}
+@media (hover: hover) {
+  .task {
+    transition:
+      transform var(--dur-2) var(--ease),
+      box-shadow var(--dur-2) var(--ease);
+  }
+  .task:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+      0 1px 1px rgb(20 32 42 / 0.1),
+      0 18px 22px -14px rgb(20 32 42 / 0.5);
+  }
+}
+.task:active {
+  transform: translateY(1px);
+}
+.task strong {
+  font-family: var(--font-hand);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.task span {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+/* ---- the Print screen ---- */
+.export-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .export-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(20rem, 1fr);
+    align-items: start;
+  }
+  .export-side {
+    position: sticky;
+    top: calc(var(--bar) + 0.75rem);
+  }
+}
+.choice-cards {
+  display: grid;
+  gap: 0.5rem;
+}
+.choice-card {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  cursor: pointer;
+}
+.choice-card input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice-card span {
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+.choice-card:has(input:checked) {
+  --tape: var(--tape-sky);
+  border-width: 2px;
+  border-color: var(--binding);
+  background: var(--binding-soft);
+  box-shadow: inset 0 -5px 0 var(--mark);
+}
+.choice-card:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Switched off: dashed and flat, but the words stay readable, because they say why it is off. */
+.choice-card--off {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.choice-card--off strong {
+  color: var(--ink-soft);
+}
+.proof-weeks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0 0.75rem;
+}
+
+/* ---- history panel ---- */
+.history__list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.375rem;
+}
+.history__item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.history__item[aria-pressed='true'] {
+  border-color: var(--binding);
+  box-shadow: inset 0 0 0 1px var(--binding);
+}
+.history__preview {
+  display: grid;
+  gap: 0.75rem;
+}
+.history__preview .page-preview {
+  max-width: 320px;
+}
+
+/* ---- fonts ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.fonts-list {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.fonts-list__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.75rem;
+}
+.chip {
+  min-height: 44px;
+  padding: 0.25rem 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--sheet);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] {
+  background: var(--binding-soft);
+  border-color: var(--binding);
+  font-weight: 600;
+}
+.font-chooser__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.375rem;
+}
+.font-chooser__item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.font-chooser__item[aria-pressed='true'] {
+  border-color: var(--binding);
+  box-shadow: inset 0 0 0 1px var(--binding);
+}
+.font-chooser__try {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  background: var(--binding-soft);
+  border-radius: 8px;
+}
+.font-chooser__sample {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* ---- built-in stickers ---- */
+.sticker-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.5rem;
+}
+.sticker-grid__item {
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.25rem;
+  background: var(--sheet);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  color: inherit;
+  cursor: pointer;
+}
+.day-stickers {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.day-sticker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+.day-sticker__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+
+/* ---- accounts, devices and the admin's screens ---- */
+.new-menu {
+  position: relative;
+  display: inline-block;
+}
+.new-menu__list {
+  animation: pop-in var(--dur-1) var(--ease);
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.25rem);
+  z-index: 40;
+  display: grid;
+  min-width: 14rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.new-menu__list button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.new-menu__list button:hover {
+  background: var(--binding-soft);
+}
+.new-menu__list button:focus-visible {
+  outline: 3px solid var(--focus);
+}
+.account-menu {
+  position: relative;
+}
+.account-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.account-menu__list {
+  animation: pop-in var(--dur-1) var(--ease);
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 40;
+  display: grid;
+  min-width: 14rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+}
+.account-menu__list a,
+.account-menu__list button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.account-menu__list a:hover,
+.account-menu__list button:hover {
+  background: var(--binding-soft);
+}
+.account-menu__list a:focus-visible,
+.account-menu__list button:focus-visible,
+.account-menu > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rows__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+.rows__item:first-child {
+  border-top: 0;
+}
+.rows__item--col {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.rows__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tag {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 99px;
+  background: var(--binding-soft);
+  font-size: var(--step--1);
+}
+table.plain {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+table.plain th,
+table.plain td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+/* Narrow screens: each log-in becomes a small card instead of a squeezed row. */
+@media (max-width: 640px) {
+  table.plain--stack thead {
+    position: absolute;
+    left: -9999px;
+  }
+  table.plain--stack,
+  table.plain--stack tbody,
+  table.plain--stack tr,
+  table.plain--stack td {
+    display: block;
+  }
+  table.plain--stack tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  table.plain--stack td {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.1rem 0;
+    border: 0;
+  }
+  table.plain--stack td::before {
+    content: attr(data-label);
+    flex: 0 0 4.5rem;
+    color: var(--muted, inherit);
+  }
+}
+
+/* Wraps a screen so every control in it can be switched off at once (a diary that is shared to look at only). */
+.bare-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* My gallery (accounts phase 3) */
+.gallery__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+.gallery__tools .field {
+  flex: 1 1 12rem;
+  margin: 0;
+}
+.gallery__bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper, #fff);
+}
+.photos--gallery {
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  margin: 0.5rem 0 1rem;
+}
+.photos--gallery li {
+  position: relative;
+}
+.photo__pick {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.photo__pick[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.gallery__big {
+  display: block;
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--line);
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.75rem 0;
+}
+.facts dt {
+  color: var(--muted, inherit);
+}
+.facts dd {
+  margin: 0;
+}
+.albums {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.album {
+  display: grid;
+  gap: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+.album__cover {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: var(--line) center / cover no-repeat;
+}
+.g-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--line);
+}
+.g-tab {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.g-tab[aria-pressed='true'] {
+  border-bottom-color: var(--ink);
+  font-weight: 700;
+}

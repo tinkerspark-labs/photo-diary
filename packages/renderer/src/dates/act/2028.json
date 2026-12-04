@@ -1,0 +1,112 @@
+{
+  "year": 2028,
+  "region": "ACT",
+  "publicHolidays": [
+    {
+      "date": "2028-01-01",
+      "name": "New Year's Day"
+    },
+    {
+      "date": "2028-01-03",
+      "name": "New Year's Day (additional day)"
+    },
+    {
+      "date": "2028-01-26",
+      "name": "Australia Day"
+    },
+    {
+      "date": "2028-03-13",
+      "name": "Canberra Day"
+    },
+    {
+      "date": "2028-04-14",
+      "name": "Good Friday"
+    },
+    {
+      "date": "2028-04-15",
+      "name": "Easter Saturday"
+    },
+    {
+      "date": "2028-04-16",
+      "name": "Easter Sunday"
+    },
+    {
+      "date": "2028-04-17",
+      "name": "Easter Monday"
+    },
+    {
+      "date": "2028-04-25",
+      "name": "ANZAC Day"
+    },
+    {
+      "date": "2028-05-29",
+      "name": "Reconciliation Day"
+    },
+    {
+      "date": "2028-06-12",
+      "name": "King's Birthday"
+    },
+    {
+      "date": "2028-10-02",
+      "name": "Labour Day"
+    },
+    {
+      "date": "2028-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2028-12-26",
+      "name": "Boxing Day"
+    }
+  ],
+  "schoolTerms": [
+    {
+      "term": 1,
+      "start": "2028-02-09",
+      "end": "2028-04-07",
+      "newStudentsStart": "2028-02-08"
+    },
+    {
+      "term": 2,
+      "start": "2028-04-26",
+      "end": "2028-07-07"
+    },
+    {
+      "term": 3,
+      "start": "2028-07-25",
+      "end": "2028-09-29"
+    },
+    {
+      "term": 4,
+      "start": "2028-10-17",
+      "end": "2028-12-22"
+    }
+  ],
+  "studentFreeDays": [
+    {
+      "date": "2028-02-07",
+      "name": "Student-free day (teachers start Term 1)"
+    },
+    {
+      "date": "2028-04-24",
+      "name": "Student-free day (teachers start Term 2)"
+    },
+    {
+      "date": "2028-07-24",
+      "name": "Student-free day (teachers start Term 3)"
+    },
+    {
+      "date": "2028-10-16",
+      "name": "Student-free day (teachers start Term 4)"
+    }
+  ],
+  "source": {
+    "holidays": "https://www.act.gov.au/living-in-the-act/public-holidays-school-terms-and-daylight-saving",
+    "schoolTerms": "https://www.act.gov.au/__data/assets/pdf_file/0005/2827589/ACT-school-term-dates-2026-30-web-print-friendly.pdf",
+    "studentFreeDays": "https://www.act.gov.au/__data/assets/pdf_file/0005/2827589/ACT-school-term-dates-2026-30-web-print-friendly.pdf",
+    "note": "Public school dates; private schools may differ. Term start is the day continuing students return; newStudentsStart is the earlier day for new students."
+  },
+  "pageLastUpdated": "2026-08-14",
+  "checkedOn": "2026-11-14",
+  "checkedBy": "agent (user to confirm before the final proof)"
+}

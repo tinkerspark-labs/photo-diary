@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+**/dist
+.devdata
+.env
+.env.*
+.git
+test-results
+playwright-report
+fixtures

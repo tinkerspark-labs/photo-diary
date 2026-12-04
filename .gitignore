@@ -1,0 +1,19 @@
+node_modules
+dist
+.devdata
+.env
+.env.*
+!.env.dev.example
+*.tsbuildinfo
+test-results
+playwright-report
+*:Zone.Identifier
+
+# Real personal photos for local tests (never committed)
+fixtures/local/
+e2e/.auth/
+
+# The public-mirror identity files live outside the repo; never track one
+.public-*.json
+__pycache__/
+*.pyc
